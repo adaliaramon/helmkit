@@ -243,7 +243,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "rdkit", specifier = ">=2025.3.3" }]
+requires-dist = [{ name = "rdkit", specifier = ">=2024.3.2" }]
 
 [package.metadata.requires-dev]
 dev = [

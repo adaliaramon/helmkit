@@ -5,7 +5,7 @@ description = "Parse HELM strings into RDKit molecules"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "rdkit>=2025.3.3",
+    "rdkit>=2024.3.2",
 ]
 
 [build-system]

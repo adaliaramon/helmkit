@@ -273,6 +273,9 @@ def _sanitize_inline_monomer(monomer_name: str, mol: Chem.Mol) -> Chem.Mol:
         error = Chem.SanitizeMol(mol, catchErrors=True)
         if error == Chem.SanitizeFlags.SANITIZE_PROPERTIES:
             mol = Chem.RWMol(mol)
+            # The failed sanitize leaves implicit valences unset, and `X4` in the
+            # pattern needs them. rdkit before 2025.03 raises instead of computing them.
+            mol.UpdatePropertyCache(strict=False)
             matches = mol.GetSubstructMatches(_OVERVALENT_CARBOXYL)
             # Removing an atom shifts every index above it down by one, so the
             # indices are taken highest first. Working upwards would delete

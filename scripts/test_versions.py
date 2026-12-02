@@ -9,7 +9,11 @@ import os
 import subprocess
 import sys
 
-RUNS = {"lowest": ["--resolution", "lowest-direct"], "latest": ["--upgrade"]}
+# Keep the Python version in step with requires-python in pyproject.toml.
+RUNS = {
+    "lowest": ["--resolution", "lowest-direct", "--python", "3.11"],
+    "latest": ["--upgrade"],
+}
 
 
 def main() -> int:

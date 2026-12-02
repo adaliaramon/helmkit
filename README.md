@@ -227,7 +227,8 @@ uv run scripts/test_versions.py
 ```
 
 This runs the test suite twice: once with the lowest allowed versions of the
-direct dependencies (`uv run --resolution lowest-direct`) and once with the
+direct dependencies on the oldest supported Python
+(`uv run --resolution lowest-direct --python 3.11`) and once with the
 latest available versions (`uv run --upgrade`). Each run uses a throwaway
 environment (`--isolated`), so your `.venv` and `uv.lock` are left untouched.
 Any extra arguments are passed on to `pytest`, e.g.
