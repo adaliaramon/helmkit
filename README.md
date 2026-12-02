@@ -216,3 +216,20 @@ To run the test suite, execute `pytest` from the root of the repository:
 ```bash
 pytest
 ```
+
+### Testing against lowest and latest dependency versions
+
+To check that helmkit works across the whole range of dependency versions
+allowed in `pyproject.toml`, run:
+
+```bash
+uv run scripts/test_versions.py
+```
+
+This runs the test suite twice: once with the lowest allowed versions of the
+direct dependencies (`uv run --resolution lowest-direct`) and once with the
+latest available versions (`uv run --upgrade`). Each run uses a throwaway
+environment (`--isolated`), so your `.venv` and `uv.lock` are left untouched.
+Any extra arguments are passed on to `pytest`, e.g.
+`uv run scripts/test_versions.py -x tests/test_pistoia.py`.
+The script exits with an error if either run fails.

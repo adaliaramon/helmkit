@@ -34,6 +34,9 @@ exclude = [
     "tests",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.ruff]
 # Enable preview features.
 preview = true
